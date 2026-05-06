@@ -1,0 +1,27 @@
+{
+  "wardn_api_key": "wdn_live_YOUR_API_KEY",
+  "wardn_base_url": "https://api.thewardn.ai",
+  "agent_id": "YOUR_AGENT_ID",
+  "servers": [
+    {
+      "name": "google-drive",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-gdrive"],
+      "args": [],
+      "env": {
+        "GDRIVE_CREDENTIALS_FILE": "~/.wardn/gdrive-credentials.json"
+      }
+    },
+    {
+      "name": "github",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+      "args": [],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_YOUR_TOKEN"
+      }
+    }
+  ],
+  "tool_overrides": {
+    "delete_repository": "always_block",
+    "list_files": "always_clear"
+  }
+}
